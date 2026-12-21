@@ -36,7 +36,9 @@ def test_sheets_and_live_formulas(formulas):
         assert str(dash[ref].value).startswith("="), f"{ref} deve ser fórmula, não valor fixo"
     assert {"f_plano", "f_contrato", "f_uf", "f_inicio", "f_fim"} <= set(formulas.defined_names)
     assert len(dash._charts) == 2
-    assert len(dash.data_validations.dataValidation) == 5
+    # O Excel agrupa listas iguais (ex.: M8 e P8) numa só regra ao salvar; conta as células cobertas.
+    celulas = {cell for dv in dash.data_validations.dataValidation for rng in dv.sqref.ranges for cell in (rng.coord.split(":") if ":" in rng.coord else [rng.coord])}
+    assert celulas == {"B8", "F8", "J8", "M8", "P8"}
 
 
 def test_no_error_values(values):
