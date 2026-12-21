@@ -3,7 +3,7 @@
 
 [![CI](https://github.com/pauloavm/crm-telecom-retention-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/pauloavm/crm-telecom-retention-analytics/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.13-blue)
-![Testes](https://img.shields.io/badge/testes-50%20(unit%20%2B%20SQL%20%2B%20Excel%20%2B%20E2E)-brightgreen)
+![Testes](https://img.shields.io/badge/testes-46%20(unit%20%2B%20SQL%20%2B%20Excel%20%2B%20E2E)-brightgreen)
 
 > ⚠️ **Dados 100% sintéticos** (gerados com `Faker` em `generate_database.py`). Empresa, clientes e valores são fictícios — o objetivo é demonstrar modelagem, engenharia e análise de retenção.
 
@@ -47,7 +47,7 @@ Os dois painéis seguem a mesma especificação de KPIs ([`specs/kpis.spec.md`](
 │   ├── cohort_analysis.sql      # Matriz de retenção por safra
 │   ├── kpis_mensais.sql         # Série mensal: ativos, grace, churn, receita sob risco
 │   └── kpi_snapshot_atual.sql   # Snapshot do último mês para cartões KPI
-├── /tests/                  # 50 testes: spec de KPIs, dados, SQL, gerador, Excel, app e E2E
+├── /tests/                  # 46 testes: spec de KPIs, dados, SQL, gerador, Excel, app e E2E
 │   └── /e2e/                    # Playwright: sobe o Streamlit e testa a interface real
 ├── /.github/workflows/ci.yml # CI: lint + testes + E2E a cada push
 ├── build_excel_dashboard.py # Gera o dashboard em Excel a partir do SQLite
